@@ -171,17 +171,22 @@ class TopologyChecker:
 
         check = "Topology check complete!"
 
-        if len(self.ngonsList) > 0 and len(self.nonManFaces) > 0 and len(self.tris) > 0:
-            cmds.text(label= f"{check} Consider a change in career", align='center', height=30, font='boldLabelFont')
+        tripercent = (len(self.tris) / len(self.faces)) * 100
+        tripercent = round(tripercent, 2)
 
-        elif len(self.ngonsList) == 0 and len(self.nonManFaces) == 0 and len(self.tris) > 0: 
-            cmds.text(label= f"{check} Not terrible, you're fine. ", align='center', height=30, font='boldLabelFont')
+        #ta alle faces = 100%. kor mangen av dessa prosenta er trekant. faces = 140, tris = 10. 140 / 100 = 1.4, 10/112 = 0.14 = 14%
+
+        if len(self.ngonsList) > 0 and len(self.nonManFaces) > 0 and len(self.tris) > 0:
+            cmds.text(label= f"{check} Consider a change in career! \n Tricount = {tripercent}% of total mesh", align='center', height=30, font='boldLabelFont')
+
+        elif len(self.ngonsList) == 0 and len(self.nonManFaces) == 0 and tripercent > 10:
+            cmds.text(label= f"{check} Not terrible, you're fine. \n Tricount = {tripercent}% of total mesh", align='center', height=30, font='boldLabelFont')
         
         elif len(self.ngonsList) == 0 and len(self.nonManFaces) == 0: 
-            cmds.text(label= f"{check} You're awesome! :D ", align='center', height=30, font='boldLabelFont')
+            cmds.text(label= f"{check} You're awesome! :D \n Tricount = {tripercent}% of total mesh", align='center', height=30, font='boldLabelFont')
             
         else: 
-            cmds.text(label= f"{check} You suck! D: ", align='center', height=30, font='boldLabelFont')
+            cmds.text(label= f"{check} You suck! D: \n Tricount = {tripercent}% of total mesh ", align='center', height=30, font='boldLabelFont')
         cmds.separator(height=15, st = "shelf")
 
         cmds.rowColumnLayout(adj = 1, nc = 2)

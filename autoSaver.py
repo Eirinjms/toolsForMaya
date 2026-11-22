@@ -75,7 +75,8 @@ class AutoSaver:
 
         cmds.file(save=True)
         try:
-            cmds.deleteUI(window, window = True)
+            if window:
+                cmds.deleteUI(window, window = True)
         finally:
             print("File saved")
 
