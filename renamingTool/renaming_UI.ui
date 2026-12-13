@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>350</width>
-    <height>335</height>
+    <height>394</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -19,7 +19,7 @@
   <property name="maximumSize">
    <size>
     <width>350</width>
-    <height>335</height>
+    <height>400</height>
    </size>
   </property>
   <property name="baseSize">
@@ -49,6 +49,9 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="text">
     <string>Selected</string>
    </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
   </widget>
   <widget class="QRadioButton" name="hierarchyRadio">
    <property name="geometry">
@@ -63,14 +66,14 @@ QPushButton:pressed {    background-color: #d00068;}
     <string>Hierarchy</string>
    </property>
    <property name="checked">
-    <bool>true</bool>
+    <bool>false</bool>
    </property>
   </widget>
   <widget class="QPushButton" name="renaming_btn">
    <property name="geometry">
     <rect>
-     <x>30</x>
-     <y>270</y>
+     <x>20</x>
+     <y>320</y>
      <width>301</width>
      <height>41</height>
     </rect>
@@ -83,7 +86,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>120</x>
-     <y>70</y>
+     <y>90</y>
      <width>101</width>
      <height>20</height>
     </rect>
@@ -96,7 +99,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>20</x>
-     <y>70</y>
+     <y>90</y>
      <width>91</width>
      <height>20</height>
     </rect>
@@ -109,7 +112,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>230</x>
-     <y>70</y>
+     <y>90</y>
      <width>91</width>
      <height>20</height>
     </rect>
@@ -122,7 +125,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>50</x>
-     <y>150</y>
+     <y>190</y>
      <width>75</width>
      <height>31</height>
     </rect>
@@ -135,7 +138,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>150</x>
-     <y>150</y>
+     <y>190</y>
      <width>75</width>
      <height>31</height>
     </rect>
@@ -148,7 +151,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>250</x>
-     <y>150</y>
+     <y>190</y>
      <width>75</width>
      <height>31</height>
     </rect>
@@ -161,7 +164,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>50</x>
-     <y>200</y>
+     <y>240</y>
      <width>75</width>
      <height>31</height>
     </rect>
@@ -174,7 +177,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>150</x>
-     <y>200</y>
+     <y>240</y>
      <width>75</width>
      <height>31</height>
     </rect>
@@ -187,10 +190,16 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>250</x>
-     <y>200</y>
+     <y>240</y>
      <width>75</width>
      <height>31</height>
     </rect>
+   </property>
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
    </property>
    <property name="text">
     <string>CTRL</string>
@@ -199,8 +208,8 @@ QPushButton:pressed {    background-color: #d00068;}
   <widget class="Line" name="line">
    <property name="geometry">
     <rect>
-     <x>-40</x>
-     <y>120</y>
+     <x>-30</x>
+     <y>160</y>
      <width>431</width>
      <height>20</height>
     </rect>
@@ -212,8 +221,8 @@ QPushButton:pressed {    background-color: #d00068;}
   <widget class="Line" name="line_2">
    <property name="geometry">
     <rect>
-     <x>-40</x>
-     <y>250</y>
+     <x>-50</x>
+     <y>290</y>
      <width>511</width>
      <height>20</height>
     </rect>
@@ -226,7 +235,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>70</x>
-     <y>100</y>
+     <y>120</y>
      <width>251</width>
      <height>20</height>
     </rect>
@@ -262,7 +271,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>20</x>
-     <y>100</y>
+     <y>120</y>
      <width>47</width>
      <height>16</height>
     </rect>
@@ -275,7 +284,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>10</x>
-     <y>160</y>
+     <y>200</y>
      <width>47</width>
      <height>14</height>
     </rect>
@@ -288,7 +297,7 @@ QPushButton:pressed {    background-color: #d00068;}
    <property name="geometry">
     <rect>
      <x>10</x>
-     <y>210</y>
+     <y>250</y>
      <width>47</width>
      <height>14</height>
     </rect>
@@ -308,6 +317,45 @@ QPushButton:pressed {    background-color: #d00068;}
    </property>
    <property name="orientation">
     <enum>Qt::Horizontal</enum>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="addExisting_checkbox">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>60</y>
+     <width>101</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Add to existing name</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="addExisting_checkbox_2">
+   <property name="geometry">
+    <rect>
+     <x>130</x>
+     <y>60</y>
+     <width>101</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Only Prefix</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="addExisting_checkbox_3">
+   <property name="geometry">
+    <rect>
+     <x>200</x>
+     <y>60</y>
+     <width>101</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Only Suffix</string>
    </property>
   </widget>
  </widget>

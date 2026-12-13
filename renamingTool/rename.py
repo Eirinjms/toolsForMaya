@@ -56,6 +56,10 @@ class renamingTool(QtWidgets.QDialog):
         self.prefixTxt = self.findChild(QtWidgets.QLineEdit, "prefixBox")
         self.suffixTxt = self.findChild(QtWidgets.QLineEdit, "suffixBox")
 
+        self.addToName = self.findChild(QtWidgets.QCheckBox, "addExisting_checkbox")
+        self.onlySuffix = self.findChild(QtWidgets.QCheckBox, "addExisting_checkbox_2")
+        self.onlyPrefix= self.findChild(QtWidgets.QCheckBox, "addExisting_checkbox_3")
+
         self.selectedRadio = self.findChild(QtWidgets.QRadioButton, "selectedRadio")
         self.hierarchyRadio = self.findChild(QtWidgets.QRadioButton, "hierarchyRadio")
 
@@ -115,6 +119,7 @@ class renamingTool(QtWidgets.QDialog):
     def buttonText(self, text, button):
         button.setText(text)
 
+
     def updatePreview(self):
         self.updateText()
         
@@ -142,6 +147,16 @@ class renamingTool(QtWidgets.QDialog):
 
         return hierarchy
 
+    def addToExisting(self, objects):
+
+        for obj in objects:
+            if self.onlyPrefix.isChecked():
+                cmds.rename(obj, f"{self.prefix}_{obj}")
+            elif self.onlySuffix.isChecked():
+                cmds.rename(obj, f"{obj}_{self.suffix}")
+            else:
+                cmds.rename(obj, f"{self.prefix}_{obj}_{self.suffix}")
+
     def renaming(self):
         self.selectionRefresh()
         self.updateText()
@@ -152,11 +167,17 @@ class renamingTool(QtWidgets.QDialog):
 
         if self.hierarchyRadio.isChecked():
             hierarchy = self.findHierarchy(self.selection[0])
-            self.renameLoop(hierarchy)
+            if self.addToName.isChecked():
+                self.addToExisting(hierarchy)
+            else:
+                self.renameLoop(hierarchy)
 
         elif self.selectedRadio.isChecked(): 
             if len(self.selection) > 1:
-                self.renameLoop(self.selection)
+                if self.addToName.isChecked():
+                    self.addToExisting(self.selection)
+                else:
+                    self.renameLoop(self.selection)
 
             else: 
                 for obj in self.selection:
